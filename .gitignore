@@ -1,0 +1,15 @@
+# Distribution / packaging
+*.pyc
+__pycache__/
+dist/
+build/
+*.egg-info/
+_site/
+node_modules/
+.vscode/
+.chromo_venv
+pyproject.toml
+MANIFEST.in
+*.log
+
+rhp
