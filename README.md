@@ -21,7 +21,7 @@
 <!-- Python versions supported -->
     <a href="https://python.org/"><img alt="PyPI - Python Version" src="https://img.shields.io/pypi/pyversions/catcho"></a> 
 <!-- Author -->
-    <a href="https://github.com/tutosrive"><img alt="Static Badge" src="https://img.shields.io/badge/Tutos%20Rive-Author-brightgreen"></a>
+    <a href="https://github.com/tutosrive"><img alt="Static Badge" src="https://img.shields.io/badge/tutosrive-Author-brightgreen"></a>
 <!-- Licencia -->
     <a href="https://raw.githubusercontent.com/tutosrive/catcho/main/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/tutosrive/catcho"></a>
   </div>
@@ -32,16 +32,84 @@ pip install catcho
 
 ---
 
-> ### Visite [catcho](https://tutosrive.github.io/catcho/) para más documentación
+"**catcho**" is a micro-module to _catch_ any exception and to avoid the `try-except` blocks
 
-"**catcho**" is a micro-module to _catch_ any exception and to avoid the try-catch blocks
+## How use?
+
+You should use this micro-module as an Decorator over the functions where you think that will have an exception.
+
+### Auto Catch
+
+Like this, if you don't want to create an special handler and just you want print error to console:
+
+```py
+from catcho import auto_catcho
+
+@auto_catcho
+def load_user(name: str, *args, **kwargs) -> bool:
+    ok = False
+    # get_user raise an ArgumentException ... and, catcho handle it automatically
+    req = repository.get_user(name)
+    if req.status == 200:
+        ok = True
+    return ok
+```
+
+### Manual Catch
+
+Like this, if you want to make your own handler ...
+
+```py
+from catcho import manual_catcho
+
+def custom_handler(e: Exception, *args, **kwargs) -> None:
+    route.emit('error', e.__str__(), *args, **kwargs)
+
+@manual_catcho(handler=custom_handler)
+def load_user(name: str, *args, **kwargs) -> bool:
+    ok = False
+    # get_user raise an ArgumentException ... and, catcho handle it with you HANDLER
+    req = repository.get_user(name)
+    if req.status == 200:
+        ok = True
+    return ok
+```
+
+### Using with classes
+
+```py
+from catcho import auto_catcho, manual_catcho
+
+def body_handler(e, *args):
+    print(args)
+    print(e)
+
+class Test:
+    def __init__(self):
+        pass
+
+    @auto_catcho
+    def test1(self):
+        print('after wrapper call')
+        a = 1/0
+
+    @manual_catcho(handler=body_handler)
+    def test2(self):
+        b = kkkk
+```
+
+## Limitations
+
+Use wityh precaution:
+
+1. The custom handler EVER should to be a Body function (out of any class to avoid `self` param)
+2. With others decorators
 
 ## Versiones:
 
 - `v0.1.0`: Initial version - `Beta`
 
-Si desea conocer más acerca de, visite:
+If you want know more about, visit:
 
-- [Web de soporte](https://tutosrive.github.io/catcho/)
 - [Web pypi.org](https://pypi.org/project/catcho/)
 - [Github project](https://github.com/tutosrive/catcho/)
