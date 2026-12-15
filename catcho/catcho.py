@@ -15,6 +15,7 @@ from typing import Any, Callable
 from chromolog import Print
 
 __author__ = 'tutosrive'
+__version__ = '0.1.0'
 console = Print()
 
 def internal_handler(e: Exception, *args, **kwargs) -> None:
