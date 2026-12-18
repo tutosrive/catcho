@@ -32,7 +32,8 @@
 pip install catcho
 ```
 
----
+> Catcho with flask (`v0.2.0`)
+> ![catcho with flask](https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/others/catcho/cathcho-v0.2.0.gif)
 
 "**catcho**" is a micro-module to _catch_ any exception and to avoid the `try-except` blocks
 
@@ -77,7 +78,7 @@ def load_user(name: str, *args, **kwargs) -> bool:
     return ok
 ```
 
-### Using with [Flask]()
+### Using with [Flask](https://flask.palletsprojects.com/en/stable/)
 
 ```py
 from flask import Flask
@@ -95,6 +96,8 @@ def home(a,b,c,d,e=23):
     1/0 # error
     return 'Test Flask'
 ```
+
+![catcho with flask](https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/others/catcho/cathcho-v0.2.0.gif)
 
 ### Using with classes
 
