@@ -26,11 +26,14 @@
     <a href="https://raw.githubusercontent.com/tutosrive/catcho/main/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/tutosrive/catcho"></a>
   </div>
 
+---
+
 ```shell
 pip install catcho
 ```
 
----
+> Catcho with flask (`v0.2.0`)
+> ![catcho with flask](https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/others/catcho/cathcho-v0.2.0.gif)
 
 "**catcho**" is a micro-module to _catch_ any exception and to avoid the `try-except` blocks
 
@@ -75,6 +78,27 @@ def load_user(name: str, *args, **kwargs) -> bool:
     return ok
 ```
 
+### Using with [Flask](https://flask.palletsprojects.com/en/stable/)
+
+```py
+from flask import Flask
+from catcho import catcho
+app = Flask(__name__)
+
+@catcho.auto_catcho
+def appp(a='55',b=2,c=1,d=12):
+    testing_catcho # error
+
+@app.route('/<a>/<b>/<c>/<d>/<e>')
+@catcho.auto_catcho
+def home(a,b,c,d,e=23):
+    appp(12,45,d=23)
+    1/0 # error
+    return 'Test Flask'
+```
+
+![catcho with flask](https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/others/catcho/cathcho-v0.2.0.gif)
+
 ### Using with classes
 
 ```py
@@ -107,6 +131,7 @@ Use wityh precaution:
 
 ## Versiones:
 
+- `v0.2.0`: Add parcial support to use with Flask decoradtors
 - `v0.1.0`: Initial version - `Beta`
 
 If you want know more about, visit:
