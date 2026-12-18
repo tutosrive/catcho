@@ -11,5 +11,5 @@ node_modules/
 pyproject.toml
 MANIFEST.in
 *.log
-
+**/.venv/
 rhp
