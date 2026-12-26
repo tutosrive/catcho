@@ -1,19 +1,19 @@
 # [catcho](https://deepwiki.com/tutosrive/catcho)
 
-<div style="display: flex; align-items: center; justify-content: center; margin: 10px 0; gap: 10px; max-height: 48px; height: 48px;">
+<div align="center" style="display: flex; align-items: center; justify-content: center; margin: 10px 0; gap: 10px; max-height: 48px; height: 48px;">
   <a href="https://github.com/sponsors/tutosrive" target="_blank">
   <img src="https://img.shields.io/badge/Sponsor-tutosrive-blue?style=for-the-badge&logo=github" alt="Sponsor me on GitHub">
 </a>
-  <a href="https://www.buymeacoffee.com/tutosrive">
+<a href="https://www.buymeacoffee.com/tutosrive">
     <img 
-      src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=☕&slug=tutosrive&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" 
-      style="height: 30px; width: auto; object-fit: contain; border-radius: 6px;" 
+      src="https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/others/bmc-button.svg"
+      width="110px"
       alt="Buy me a coffee button">
   </a>
 </div>
 
 <!-- Badges -->
-  <div>
+  <div align="center">
 <!-- Total downloads -->
     <a href="https://pepy.tech/projects/catcho"><img src="https://static.pepy.tech/badge/catcho" alt="PyPI Downloads"></a>
 <!-- Versión actual -->
